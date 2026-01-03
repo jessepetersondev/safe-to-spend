@@ -63,7 +63,169 @@ The project already includes several shadcn/ui components (button, dialog, avata
 
 ## What I Want to Build
 
-Basic todo list app with the ability for users to add, remove, update, complete and view todos.
+Core Concept
+
+The app functions as a standard USD budgeting app but introduces a daily allocation system that dynamically syncs with a user’s real bank account balance.
+
+Users divide their available balance across the 7 days of the week, track spending daily, and automatically reconcile planned vs. actual spending at the end of each day.
+
+Key Features & Requirements
+1. Account & Balance Sync
+
+Support secure bank account syncing (e.g., via Plaid or similar).
+
+Pull live or near-real-time USD account balance.
+
+Allow manual balance entry for users who do not want to sync accounts.
+
+2. Initial Setup Flow
+
+User selects a primary checking account (or manual balance).
+
+App pulls current balance.
+
+User allocates that balance across all 7 days of the week.
+
+Allocation can be:
+
+Evenly distributed
+
+Manually customized per day
+
+Configuration is editable at any time.
+
+3. Daily Budget Tracking Logic
+
+Each day has:
+
+Allocated spending amount
+
+Real-time “remaining for today” value
+
+At the end of each day, the app:
+
+Pulls the actual account balance
+
+Compares it against the expected balance for that day
+
+4. Rollover & Savings Rules
+
+If the user spends less than the allocated amount, the leftover funds can:
+
+Roll into the next day
+
+Roll into multiple upcoming days
+
+Move into a savings bucket
+
+Split between rollover and savings
+
+These behaviors must be configurable as:
+
+Manual prompt at day-end
+
+Fully automatic (user-defined rules)
+
+5. Savings Bucket
+
+Separate virtual savings balance
+
+Can receive:
+
+Daily leftovers
+
+Manual transfers
+
+Clearly visible but distinct from daily spending funds
+
+UI / UX Requirements
+Primary UI Concept
+
+Calendar-based daily view
+
+Each day tile clearly displays:
+
+Allocated amount
+
+Amount spent
+
+Amount remaining (or over)
+
+Current day should be visually emphasized.
+
+Visual Priorities
+
+“Money left for today” must be immediately visible.
+
+Use color cues:
+
+Green: under budget
+
+Yellow: approaching limit
+
+Red: exceeded daily budget
+
+Minimal cognitive load; no finance jargon.
+
+Navigation
+
+Calendar (weekly default, monthly optional)
+
+Daily detail view
+
+Settings (rules, rollover behavior, savings preferences)
+
+Account & sync status
+
+Notifications & Alerts
+
+Optional alerts when:
+
+User is close to daily limit
+
+User exceeds daily budget
+
+Daily rollover/savings action occurs
+
+End-of-day summary notification (optional)
+
+Platform & Technical Expectations
+
+Single shared codebase if possible (e.g., Flutter, React Native, or similar).
+
+Secure handling of financial data.
+
+Offline-first behavior with sync reconciliation.
+
+Extensible architecture for future features (categories, subscriptions, analytics).
+
+Non-Goals (Explicitly Out of Scope for v1)
+
+Credit cards
+
+Investment tracking
+
+Complex category budgeting
+
+Forecasting beyond the current week
+
+Deliverables Expected from This Agent
+
+High-level system architecture
+
+Data models
+
+Core business logic for daily reconciliation
+
+UI wireframe descriptions (textual is fine)
+
+Suggested tech stack
+
+MVP scope definition
+
+Primary Objective:
+Create a budgeting app that answers one question instantly:
+“How much money can I safely spend today?”
 
 ## Request
 
